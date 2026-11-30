@@ -1,0 +1,17 @@
+# Manual HTTP requests for the mock server.
+# Start it first:  just serve   (or ./gradlew devServer)
+# Then run any request from JetBrains HTTP Client / VS Code REST Client.
+
+@baseUrl = http://127.0.0.1:8080
+
+### The canonical data set consumed by HttpSourceReader
+GET {{baseUrl}}/people.json
+Accept: application/json
+
+### Health check
+GET {{baseUrl}}/health
+Accept: text/plain
+
+### Unknown endpoint: check that HttpSourceReader reports a non-2xx status
+GET {{baseUrl}}/missing
+Accept: text/plain

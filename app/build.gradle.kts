@@ -19,6 +19,12 @@ dependencies {
     // Use JUnit test framework.
     testImplementation(libs.junit)
 
+    // Dependency injection container with custom scopes.
+    implementation(libs.guice)
+
+    // JSON parsing for the HTTP source and serialization for the JSON format.
+    implementation(libs.jackson.databind)
+
     // This dependency is used by the application.
     implementation(libs.guava)
 }
@@ -33,4 +39,18 @@ java {
 application {
     // Define the main class for the application.
     mainClass = "org.example.App"
+}
+
+// Keep CLI output paths relative to the repository root.
+tasks.named<JavaExec>("run") {
+    workingDir = rootProject.projectDir
+}
+
+// Development-only server used by requests.http and the HTTP demo.
+tasks.register<JavaExec>("devServer") {
+    group = "application"
+    description = "Starts a local mock HTTP server with the shared people.json catalog"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("org.example.dev.MockHttpServer")
+    workingDir = rootProject.projectDir
 }

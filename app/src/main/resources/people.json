@@ -1,0 +1,8 @@
+[
+  {"id":1,"name":"aLICE","age":30,"city":"Moscow"},
+  {"id":2,"name":"bOB","age":18,"city":"Kazan"},
+  {"id":3,"name":"cAROL","age":45,"city":"Sochi"},
+  {"id":4,"name":"dAVE","age":27,"city":"Novosibirsk"},
+  {"id":5,"name":"eVE","age":38,"city":"Moscow"},
+  {"id":6,"name":"fRANK","age":22,"city":"Kazan"}
+]
